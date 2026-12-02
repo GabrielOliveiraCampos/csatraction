@@ -51,6 +51,23 @@ a{color:inherit}
 .produto::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
   border:30px solid rgba(12,15,18,.06);pointer-events:none}
 
+/* Pesquisa especial (fim de ano) */
+.especial{margin-top:18px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px 32px;align-items:center;
+  padding:28px;border-radius:22px;border:1px solid var(--linha-escura);
+  background:radial-gradient(520px 260px at 100% 0,rgba(255,83,25,.22),transparent 70%),var(--grafite)}
+.especial .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--laranja)}
+.especial h2{font-size:44px;margin-top:6px}
+.especial-info p:last-child{color:var(--cinza-claro);font-size:14.5px;margin-top:8px;max-width:440px}
+.especial-info b{color:var(--creme);font-weight:600}
+.especial-acoes label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza-claro);margin-bottom:7px}
+.especial-acoes label span{text-transform:none;letter-spacing:0;font-weight:400}
+.especial-acoes input{width:100%;background:var(--carvao);border:1.5px solid var(--linha-escura);color:var(--creme);
+  border-radius:12px;padding:12px 14px;font:inherit;font-size:15px}
+.especial-acoes input:focus{outline:none;border-color:var(--laranja)}
+.especial .url{margin:10px 0 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--cinza-claro);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
+.especial .acoes{justify-content:flex-start}
+
 /* Ajuda */
 .como{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .passo{background:var(--grafite);border:1px solid var(--linha-escura);border-radius:16px;padding:18px}
@@ -115,6 +132,9 @@ a{color:inherit}
   .selo{display:none}
   .produto .sigla{font-size:68px}
   .produtos{grid-template-columns:1fr}
+  .especial{grid-template-columns:1fr;padding:22px}
+  .especial h2{font-size:38px}
+  .especial .acoes .btn{flex:1 1 auto;justify-content:center}
 }
 
 /* Aviso: planilha não conectada (some quando o endpoint é configurado) */

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Planejamento de Fim de Ano | Sellfy Group</title>
+<link rel="icon" href="/assets/logo-sellfy.png">
+<link rel="stylesheet" href="/assets/brand.css">
+<link rel="stylesheet" href="/assets/form.css">
+<link rel="stylesheet" href="/assets/fim-de-ano.css">
+</head>
+<body>
+<div class="prev-banner" id="prev-banner" hidden>Prévia do administrador: nenhuma resposta será registrada</div>
+
+<main class="wrap largo">
+  <article class="card">
+    <header class="head">
+      <div class="head-top">
+        <img class="logo" src="/assets/logo-sellfy.png" alt="Sellfy Group">
+        <span class="tag">Fim de ano 2026</span>
+      </div>
+      <p class="eyebrow">Planejamento de fim de ano</p>
+      <h1 class="titulo">Como vai ser o seu fim de ano?</h1>
+      <p class="detalhe">Leva menos de 3 minutos. Com essas respostas, a gente organiza o time de operação para estar do seu lado exatamente nos dias em que você mais vai precisar.</p>
+    </header>
+
+    <form id="form" class="body" novalidate>
+
+      <!-- 1. Identificação -->
+      <section class="bloco">
+        <p class="step-label">1 de 4 · Quem é você</p>
+        <p class="bloco-sub">Para a gente saber de qual conta estamos falando.</p>
+        <div class="duas">
+          <div class="campo" data-campo>
+            <label class="rotulo" for="nome">Seu nome <span class="req">*</span></label>
+            <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Digite o seu nome" required>
+            <p class="err">Informe seu nome.</p>
+          </div>
+          <div class="campo" data-campo>
+            <label class="rotulo" for="empresa">Empresa <span class="req">*</span></label>
+            <input type="text" id="empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa" required>
+            <p class="err">Informe a empresa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Dezembro -->
+      <section class="bloco">
+        <p class="step-label">2 de 4 · Seu último mês do ano</p>
+        <p class="bloco-sub">Como você está projetando dezembro.</p>
+
+        <div class="campo" data-campo>
+          <label class="rotulo" for="projecao">Como você está projetando dezembro para o seu comercial? <span class="req">*</span></label>
+          <p class="dica">Ex.: mês forte de vendas, mês de fechar o que está no pipeline, mês mais parado, foco em planejar 2027…</p>
+          <textarea id="projecao" name="projecao_dezembro" required></textarea>
+          <p class="err">Conte pra gente como está projetando dezembro.</p>
+        </div>
+
+        <div class="duas">
+          <div class="campo" data-campo>
+            <label class="rotulo" for="meta">Meta de faturamento de dezembro <span class="req">*</span></label>
+            <input type="text" id="meta" name="meta_dezembro" inputmode="numeric" placeholder="R$ 0,00" required>
+            <p class="err">Informe a meta (pode ser aproximada).</p>
+          </div>
+          <div class="campo">
+            <label class="rotulo" for="meta_vendas">Meta em nº de vendas <span class="opt">(opcional)</span></label>
+            <input type="number" id="meta_vendas" name="meta_qtd_vendas" min="0" placeholder="Ex.: 40">
+          </div>
+        </div>
+
+        <div class="campo" data-grupo="meta_realizada">
+          <span class="rotulo">Quanto dessa meta já foi realizado até hoje? <span class="req">*</span></span>
+          <div class="opcoes">
+            <label><input type="radio" name="meta_realizada" value="Menos de 25%"><span>Menos de 25%</span></label>
+            <label><input type="radio" name="meta_realizada" value="Entre 25% e 50%"><span>25% a 50%</span></label>
+            <label><input type="radio" name="meta_realizada" value="Entre 50% e 75%"><span>50% a 75%</span></label>
+            <label><input type="radio" name="meta_realizada" value="Mais de 75%"><span>Mais de 75%</span></label>
+            <label><input type="radio" name="meta_realizada" value="Já batemos a meta"><span>Já batemos a meta 🎉</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+        </div>
+
+        <div class="campo" data-grupo="campanha_fim_ano">
+          <span class="rotulo">Vai rodar alguma campanha ou ação comercial de fim de ano? <span class="req">*</span></span>
+          <p class="dica">Promoção de Natal, condição especial de virada, Black Friday estendida, pré-venda de 2027…</p>
+          <div class="opcoes">
+            <label><input type="radio" name="campanha_fim_ano" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="campanha_fim_ano" value="Ainda estou pensando"><span>Ainda estou pensando</span></label>
+            <label><input type="radio" name="campanha_fim_ano" value="Não"><span>Não</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+          <div class="extra" id="box-campanha" hidden>
+            <label class="rotulo" for="campanha_desc">Conta rapidinho qual é a campanha e quando ela roda</label>
+            <textarea id="campanha_desc" name="campanha_descricao"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Recesso -->
+      <section class="bloco">
+        <p class="step-label">3 de 4 · Recesso e dias de trabalho</p>
+        <p class="bloco-sub">Para saber em quais dias sua operação vai estar rodando.</p>
+
+        <div class="campo" data-grupo="tera_recesso">
+          <span class="rotulo">Sua empresa vai ter recesso no fim do ano? <span class="req">*</span></span>
+          <div class="opcoes">
+            <label><input type="radio" name="tera_recesso" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="tera_recesso" value="Não"><span>Não, vamos trabalhar direto</span></label>
+            <label><input type="radio" name="tera_recesso" value="Ainda não definido"><span>Ainda não definimos</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+          <div class="extra" id="box-recesso" hidden>
+            <div class="duas">
+              <div class="campo" data-campo>
+                <label class="rotulo" for="rec_ini">Recesso começa em</label>
+                <input type="date" id="rec_ini" name="recesso_inicio" min="2026-12-01" max="2027-01-31">
+                <p class="err">Informe a data de início.</p>
+              </div>
+              <div class="campo" data-campo>
+                <label class="rotulo" for="rec_fim">Retorno em</label>
+                <input type="date" id="rec_fim" name="recesso_retorno" min="2026-12-01" max="2027-02-28">
+                <p class="err">O retorno precisa ser depois do início.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo" data-grupo="datas">
+          <span class="rotulo">Nas datas abaixo, sua operação comercial vai funcionar? <span class="req">*</span></span>
+          <div class="datas">
+            <div class="data"><p class="dia">24/12 <small>quinta · véspera de Natal</small></p>
+              <div class="opcoes mini">
+                <label><input type="radio" name="trabalha_24_12" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="trabalha_24_12" value="Meio período"><span>Meio período</span></label>
+                <label><input type="radio" name="trabalha_24_12" value="Não"><span>Não</span></label>
+              </div></div>
+            <div class="data"><p class="dia">25/12 <small>sexta · Natal</small></p>
+              <div class="opcoes mini">
+                <label><input type="radio" name="trabalha_25_12" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="trabalha_25_12" value="Meio período"><span>Meio período</span></label>
+                <label><input type="radio" name="trabalha_25_12" value="Não"><span>Não</span></label>
+              </div></div>
+            <div class="data"><p class="dia">31/12 <small>quinta · véspera de Ano Novo</small></p>
+              <div class="opcoes mini">
+                <label><input type="radio" name="trabalha_31_12" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="trabalha_31_12" value="Meio período"><span>Meio período</span></label>
+                <label><input type="radio" name="trabalha_31_12" value="Não"><span>Não</span></label>
+              </div></div>
+            <div class="data"><p class="dia">01/01 <small>sexta · Ano Novo</small></p>
+              <div class="opcoes mini">
+                <label><input type="radio" name="trabalha_01_01" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="trabalha_01_01" value="Meio período"><span>Meio período</span></label>
+                <label><input type="radio" name="trabalha_01_01" value="Não"><span>Não</span></label>
+              </div></div>
+          </div>
+          <p class="err">Responda as quatro datas.</p>
+        </div>
+
+        <div class="campo" data-grupo="demais_dias">
+          <span class="rotulo">E nos demais dias entre 20/12 e 05/01, como vai funcionar a operação? <span class="req">*</span></span>
+          <p class="dica">Fora as datas acima: vão trabalhar normal, com escala, só alguns dias ou vão parar?</p>
+          <div class="opcoes lista">
+            <label><input type="radio" name="demais_dias" value="Expediente normal"><span>Expediente normal</span></label>
+            <label><input type="radio" name="demais_dias" value="Expediente reduzido / escala"><span>Expediente reduzido ou time em escala</span></label>
+            <label><input type="radio" name="demais_dias" value="Só alguns dias"><span>Só em alguns dias</span></label>
+            <label><input type="radio" name="demais_dias" value="Não vamos trabalhar"><span>Não vamos trabalhar</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+          <div class="extra" id="box-demais" hidden>
+            <label class="rotulo" for="demais_desc">Quais dias? Como vai funcionar a escala?</label>
+            <input type="text" id="demais_desc" name="demais_dias_detalhe" placeholder="Ex.: 22, 23, 29 e 30/12 normal; 26/12 e 02/01 parados">
+          </div>
+        </div>
+
+        <div class="campo" data-grupo="modelo_trabalho">
+          <span class="rotulo">Nos dias em que vão trabalhar, o time vai estar… <span class="req">*</span></span>
+          <div class="opcoes">
+            <label><input type="radio" name="modelo_trabalho" value="Presencial"><span>No escritório</span></label>
+            <label><input type="radio" name="modelo_trabalho" value="Home office"><span>Home office</span></label>
+            <label><input type="radio" name="modelo_trabalho" value="Híbrido"><span>Híbrido</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+        </div>
+      </section>
+
+      <!-- 4. Suporte Sellfy -->
+      <section class="bloco">
+        <p class="step-label">4 de 4 · Como a Sellfy pode te ajudar</p>
+        <p class="bloco-sub">Para a gente direcionar a energia certa para cada cliente.</p>
+
+        <div class="campo" data-grupo="nivel_suporte">
+          <span class="rotulo">Que nível de acompanhamento você vai querer da Sellfy nesse período? <span class="req">*</span></span>
+          <div class="opcoes lista">
+            <label><input type="radio" name="nivel_suporte" value="Próximo"><span><b>🔥 Próximo:</b> quero a Sellfy colada no time, é período decisivo pra gente</span></label>
+            <label><input type="radio" name="nivel_suporte" value="Pontual"><span><b>👍 Pontual:</b> se surgir algo eu chamo</span></label>
+            <label><input type="radio" name="nivel_suporte" value="Só emergências"><span><b>🌴 Só emergências:</b> vamos desacelerar e voltar com tudo em janeiro</span></label>
+          </div>
+          <p class="err">Selecione uma opção.</p>
+        </div>
+
+        <div class="campo">
+          <span class="rotulo">Em quais frentes você mais vai precisar de apoio? <span class="opt">(pode marcar várias)</span></span>
+          <div class="opcoes">
+            <label><input type="checkbox" name="frentes_apoio" value="Acompanhamento de metas e indicadores"><span>Acompanhamento de metas</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="Fechamento / negociações"><span>Fechamento e negociações</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="Campanha de fim de ano"><span>Campanha de fim de ano</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="Scripts e abordagens"><span>Scripts e abordagens</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="Gestão do time / rotina"><span>Gestão do time</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="Planejamento comercial 2027"><span>Planejamento 2027</span></label>
+            <label><input type="checkbox" name="frentes_apoio" value="CRM / processo"><span>CRM e processo</span></label>
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" class="submit" id="submit">Enviar respostas</button>
+      <p class="err" id="err-envio">Não conseguimos enviar agora. Verifique sua conexão e tente de novo.</p>
+    </form>
+
+    <section class="thanks" id="thanks" hidden>
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="titulo">Recebemos, obrigado!</h2>
+      <p>Com isso o time de operação já consegue organizar o acompanhamento da sua conta no fim de ano. Qualquer coisa, é só chamar no WhatsApp. Boas festas e boas vendas! 🧡</p>
+      <p class="assinatura">Time Sellfy Group</p>
+    </section>
+
+    <footer class="foot">Pesquisa oficial <b>Sellfy Group</b> · @sellfygroup</footer>
+  </article>
+</main>
+
+<script src="/assets/pesquisas.js"></script>
+<script src="/assets/fim-de-ano.js"></script>
+</body>
+</html>

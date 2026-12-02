@@ -27,6 +27,24 @@
 
   <section class="produtos" id="produtos"></section>
 
+  <section class="especial">
+    <div class="especial-info">
+      <p class="eyebrow">Pesquisa especial · Dezembro 2026</p>
+      <h2 class="titulo">Planejamento de fim de ano</h2>
+      <p>Recesso, metas e o nível de acompanhamento que cada cliente quer da Sellfy no fim do ano. Vale para todos os programas. As respostas vão para a aba <b>Fim de Ano</b> da planilha, já com a temperatura de cada conta.</p>
+    </div>
+    <div class="especial-acoes">
+      <label for="fa-empresa">Empresa do cliente <span>(opcional)</span></label>
+      <input id="fa-empresa" type="text" placeholder="Ex.: Acme Distribuidora" autocomplete="off">
+      <div class="url" id="fa-url"></div>
+      <div class="acoes">
+        <button type="button" class="btn primario" id="fa-link">Copiar link</button>
+        <button type="button" class="btn" id="fa-msg">Copiar mensagem</button>
+        <a class="btn" id="fa-prev" target="_blank" rel="noopener">Prévia</a>
+      </div>
+    </div>
+  </section>
+
   <section class="como">
     <div class="passo"><div class="n">01</div><p><b>Escolha o produto:</b> Scale, ICV, Traction ou Journey.</p></div>
     <div class="passo"><div class="n">02</div><p><b>Personalize</b> com o nome da empresa do cliente (opcional).</p></div>
@@ -36,6 +54,8 @@
 
   <footer class="rodape-pag"><span>@sellfygroup · Assessoria Comercial</span><span>Painel interno. Não compartilhe este endereço com clientes</span></footer>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script src="/assets/pesquisas.js"></script>
 <script src="/admin/aviso.js"></script>
@@ -58,6 +78,48 @@
       '<div class="rodape"><div class="contagem">' + pills + '</div><span class="seta">' + seta + "</span></div>";
     box.appendChild(a);
   });
+
+  // Pesquisa de fim de ano
+  var $ = function (x) { return document.getElementById(x); };
+  function link(preview) {
+    var u = new URL("/fim-de-ano", location.origin);
+    var empresa = $("fa-empresa").value.trim();
+    if (empresa) u.searchParams.set("empresa", empresa);
+    if (preview) u.searchParams.set("preview", "1");
+    return u.toString();
+  }
+  function mensagem() {
+    var empresa = $("fa-empresa").value.trim();
+    return "Olá" + (empresa ? ", time " + empresa : "") + "! Tudo bem?\n\n" +
+      "Estamos organizando o time da Sellfy para o fim de ano e queremos estar do seu lado nos dias que mais importam. " +
+      "Pode responder esse formulário rápido? Leva menos de 3 minutos:\n\n" + link() + "\n\nObrigado!";
+  }
+  function atualizar() {
+    $("fa-url").textContent = link();
+    $("fa-prev").href = link(true);
+  }
+  var toastTimer;
+  function copiar(texto, btn, aviso) {
+    var feito = function () {
+      var orig = btn.textContent;
+      btn.classList.add("ok"); btn.textContent = "Copiado";
+      setTimeout(function () { btn.classList.remove("ok"); btn.textContent = orig; }, 1600);
+      $("toast").textContent = aviso; $("toast").classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("toast").classList.remove("show"); }, 2200);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(feito, function () { fallback(texto); feito(); });
+    } else { fallback(texto); feito(); }
+  }
+  function fallback(texto) {
+    var t = document.createElement("textarea");
+    t.value = texto; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+  }
+  $("fa-empresa").addEventListener("input", atualizar);
+  $("fa-link").addEventListener("click", function () { copiar(link(), this, "Link do fim de ano copiado"); });
+  $("fa-msg").addEventListener("click", function () { copiar(mensagem(), this, "Mensagem pronta para colar no WhatsApp/e-mail"); });
+  atualizar();
 })();
 </script>
 </body>

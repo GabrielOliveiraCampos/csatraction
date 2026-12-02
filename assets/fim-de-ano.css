@@ -1,0 +1,42 @@
+/* Pesquisa de fim de ano: complementa o form.css (mesmo card, fundo e campos) */
+.wrap.largo{max-width:640px}
+.head .detalhe{max-width:480px;line-height:1.5}
+
+.bloco + .bloco{margin-top:30px;padding-top:26px;border-top:1px solid var(--creme-2)}
+.bloco-sub{font-size:14px;color:var(--cinza);margin-top:2px}
+.bloco > .campo:first-of-type,.bloco > .duas:first-of-type{margin-top:14px}
+.dica{font-size:12.5px;color:var(--cinza);margin:-4px 0 9px}
+.campo.com-erro .err{display:block}
+.campo.com-erro > input,.campo.com-erro > textarea{border-color:var(--vermelho)}
+
+/* Opções em pílula (rádio e checkbox) */
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{position:relative;cursor:pointer}
+.opcoes input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opcoes span{display:inline-block;border:1.5px solid var(--borda);background:#FBFAF7;border-radius:999px;
+  padding:9px 15px;font-size:14px;font-weight:500;color:var(--tinta);transition:.13s;user-select:none}
+.opcoes label:hover span{border-color:var(--laranja)}
+.opcoes input:checked + span{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.opcoes input:focus-visible + span{outline:3px solid var(--laranja);outline-offset:2px}
+.opcoes.lista{flex-direction:column}
+.opcoes.lista span{display:block;border-radius:var(--raio-sm);padding:12px 15px;line-height:1.4}
+.opcoes.mini{margin-top:10px;gap:6px}
+.opcoes.mini span{padding:7px 12px;font-size:13px}
+.campo.com-erro .opcoes span,.campo.com-erro .data{border-color:rgba(217,58,43,.55)}
+
+/* Datas especiais */
+.datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data{border:1.5px solid var(--borda);border-radius:var(--raio-sm);padding:13px 14px;background:#FBFAF7}
+.dia{font-family:var(--f-titulo);font-size:24px;line-height:1;color:var(--tinta)}
+.dia small{font-family:var(--f-texto);font-size:12px;color:var(--cinza);margin-left:4px;letter-spacing:0}
+
+/* Pergunta que aparece conforme a resposta */
+.extra{margin-top:12px;padding:14px;background:var(--creme);border-radius:var(--raio-sm);animation:entra .3s ease}
+.extra .campo{margin-top:0}
+
+#err-envio{text-align:center}
+#err-envio.show{display:block}
+
+@media (max-width:560px){
+  .datas{grid-template-columns:1fr}
+}

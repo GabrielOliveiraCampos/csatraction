@@ -13,6 +13,8 @@
  *     Executar como: Eu · Quem pode acessar: Qualquer pessoa
  *     → copie a URL /exec e cole em assets/pesquisas.js (BACKEND.endpoint).
  *
+ * A pesquisa de fim de ano (/fim-de-ano) usa a mesma URL e grava na aba "Fim de Ano".
+ *
  * Ao editar este código depois: Implantar → Gerenciar implantações →
  * Editar → "Nova versão". Assim a URL /exec continua a mesma.
  * ---------------------------------------------------------------
@@ -44,10 +46,16 @@ function pilares_() {
 // ==================================================
 
 var ABA_PAINEL = 'Painel', ABA_RESPOSTAS = 'Respostas', ABA_FOLLOW = 'Follow-up', ABA_DEPO = 'Depoimentos';
+var ABA_FIMANO = 'Fim de Ano';
 var COLS_RESPOSTAS = ['ID', 'Data', 'Produto', 'Pesquisa', 'Tipo', 'Nota', 'Classificação',
   'Comentário', 'Destaques', 'Depoimento', 'Nome', 'Empresa', 'Origem'];
 var COLS_FOLLOW = ['Data', 'Produto', 'Pesquisa', 'Nota', 'Classificação', 'Comentário',
   'Nome', 'Empresa', 'Status', 'Responsável', 'Observações', 'ID'];
+// Pesquisa de fim de ano (/fim-de-ano). Temperatura e Score são calculados aqui, o cliente não vê.
+var COLS_FIMANO = ['Data', 'Temperatura', 'Score', 'Empresa', 'Nome', 'Acompanhamento', 'Meta dezembro (R$)',
+  'Meta (nº vendas)', 'Meta realizada', 'Projeção de dezembro', 'Campanha', 'Campanha (detalhe)', 'Recesso',
+  'Recesso início', 'Retorno', 'Trabalha 24/12', 'Trabalha 25/12', 'Trabalha 31/12', 'Trabalha 01/01', 'Demais dias (20/12 a 05/01)',
+  'Demais dias (detalhe)', 'Modelo de trabalho', 'Frentes de apoio', 'Status', 'Responsável', 'Observações', 'Origem'];
 
 var COR = { laranja: '#FF5319', carvao: '#0C0F12', creme: '#F1F0EB', creme2: '#E7E5DD',
   cinza: '#5F625F', verde: '#24965A', verdeClaro: '#DDF1E5', vermelho: '#D93A2B',
@@ -61,6 +69,7 @@ function doPost(e) {
   try {
     var p = (e && e.parameter) ? e.parameter : {};
     if (p.token !== TOKEN_ESPERADO) return json_({ ok: false, erro: 'token_invalido' });
+    if (p.formulario === 'fim-de-ano') { registrarFimDeAno_(p, 'Site'); return json_({ ok: true }); }
 
     var tipo = String(p.tipo || '').toUpperCase();
     var nota = Number(p.nota);
@@ -99,6 +108,56 @@ function registrar_(r, avisar) {
     ]);
     if (avisar) alertar_(r, classe);
   }
+}
+
+function registrarFimDeAno_(p, origem) {
+  var t = temperatura_(p);
+  planilha_().getSheetByName(ABA_FIMANO).appendRow([
+    new Date(), t.label, t.score, texto_(p.empresa), texto_(p.nome), p.nivel_suporte || '', moeda_(p.meta_dezembro),
+    p.meta_qtd_vendas === undefined || p.meta_qtd_vendas === '' ? '' : Number(p.meta_qtd_vendas),
+    p.meta_realizada || '', texto_(p.projecao_dezembro), p.campanha_fim_ano || '', texto_(p.campanha_descricao),
+    p.tera_recesso || '', dataIso_(p.recesso_inicio), dataIso_(p.recesso_retorno),
+    p.trabalha_24_12 || '', p.trabalha_25_12 || '', p.trabalha_31_12 || '', p.trabalha_01_01 || '',
+    p.demais_dias || '', texto_(p.demais_dias_detalhe), p.modelo_trabalho || '', p.frentes_apoio || '',
+    'Pendente', '', '', origem
+  ]);
+}
+
+/* Quanto mais o cliente opera no período, roda campanha, está longe da meta e pede
+   acompanhamento, maior o score (0 a 22) e mais atenção do time de operação. */
+function temperatura_(p) {
+  var dia = function (v) { return v === 'Sim' ? 2 : v === 'Meio período' ? 1 : 0; };
+  var s = dia(p.trabalha_24_12) + dia(p.trabalha_25_12) + dia(p.trabalha_31_12) + dia(p.trabalha_01_01);
+  s += { 'Expediente normal': 3, 'Expediente reduzido / escala': 2, 'Só alguns dias': 1 }[p.demais_dias] || 0;
+  s += p.tera_recesso === 'Não' ? 2 : p.tera_recesso === 'Ainda não definido' ? 1 : 0;
+  s += p.campanha_fim_ano === 'Sim' ? 3 : p.campanha_fim_ano === 'Ainda estou pensando' ? 1 : 0;
+  s += { 'Próximo': 4, 'Pontual': 1 }[p.nivel_suporte] || 0;
+  s += ['Menos de 25%', 'Entre 25% e 50%'].indexOf(p.meta_realizada) !== -1 ? 2 : 0;
+  return { score: s, label: s >= 12 ? 'Quente' : s >= 6 ? 'Morna' : 'Fria' };
+}
+
+/** Grava uma resposta de teste na aba Fim de Ano (marcada como "Teste"). */
+function testeFimDeAno() {
+  registrarFimDeAno_({ nome: 'Teste', empresa: 'Empresa Teste', projecao_dezembro: 'Teste do backend',
+    meta_dezembro: 'R$ 50.000,00', meta_qtd_vendas: '40', meta_realizada: 'Entre 25% e 50%', campanha_fim_ano: 'Sim',
+    campanha_descricao: 'Promoção de Natal', tera_recesso: 'Sim', recesso_inicio: '2026-12-26', recesso_retorno: '2027-01-04',
+    trabalha_24_12: 'Meio período', trabalha_25_12: 'Não', trabalha_31_12: 'Meio período', trabalha_01_01: 'Não',
+    demais_dias: 'Expediente reduzido / escala', demais_dias_detalhe: '22, 23, 29 e 30/12', modelo_trabalho: 'Híbrido',
+    nivel_suporte: 'Próximo', frentes_apoio: 'Campanha de fim de ano; Planejamento comercial 2027' }, 'Teste');
+  Logger.log('OK: veja a linha "Teste" no fim da aba Fim de Ano (pode apagá-la).');
+}
+
+function texto_(v) {
+  v = String(v || '');
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+function moeda_(txt) {
+  var d = String(txt || '').replace(/\D/g, '');
+  return d ? Number(d) / 100 : '';
+}
+function dataIso_(txt) {
+  var m = String(txt || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : '';
 }
 
 function classificar_(tipo, nota) {
@@ -146,12 +205,16 @@ function configurar() {
   montarDepoimentos_(aba_(ss, ABA_DEPO));
   montarPainel_(aba_(ss, ABA_PAINEL));
 
+  var fimAno = aba_(ss, ABA_FIMANO);
+  if (fimAno.getLastRow() === 0) fimAno.appendRow(COLS_FIMANO);
+  montarFimDeAno_(fimAno);
+
   // Ordem das abas e limpeza das abas vazias padrão
-  [ABA_PAINEL, ABA_FOLLOW, ABA_DEPO, ABA_RESPOSTAS].forEach(function (n, i) {
+  [ABA_PAINEL, ABA_FOLLOW, ABA_DEPO, ABA_FIMANO, ABA_RESPOSTAS].forEach(function (n, i) {
     ss.setActiveSheet(ss.getSheetByName(n)); ss.moveActiveSheet(i + 1);
   });
   ss.getSheets().forEach(function (sh) {
-    if ([ABA_PAINEL, ABA_FOLLOW, ABA_DEPO, ABA_RESPOSTAS].indexOf(sh.getName()) === -1 && sh.getLastRow() === 0) {
+    if ([ABA_PAINEL, ABA_FOLLOW, ABA_DEPO, ABA_FIMANO, ABA_RESPOSTAS].indexOf(sh.getName()) === -1 && sh.getLastRow() === 0) {
       ss.deleteSheet(sh);
     }
   });
@@ -195,6 +258,41 @@ function montarFollow_(sh) {
     regraTexto_(sh.getRange('I2:I'), ['Resolvido'], COR.verdeClaro, COR.verde)
   ]);
   if (!sh.getFilter()) sh.getRange(1, 1, Math.max(sh.getMaxRows(), 2), COLS_FOLLOW.length).createFilter();
+}
+
+function montarFimDeAno_(sh) {
+  var n = COLS_FIMANO.length;
+  estiloBase_(sh, n);
+  cabecalho_(sh.getRange(1, 1, 1, n));
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(4);
+  larguras_(sh, [120, 95, 55, 170, 150, 115, 120, 90, 120, 300, 110, 260, 110, 95, 95,
+    90, 90, 90, 90, 190, 240, 110, 280, 130, 140, 260, 70]);
+  sh.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange('B2:C').setHorizontalAlignment('center').setFontWeight('bold');
+  sh.getRange('G2:G').setNumberFormat('[$R$ ]#,##0.00');
+  sh.getRange('H2:H').setHorizontalAlignment('center');
+  sh.getRange('N2:O').setNumberFormat('dd/MM/yyyy').setHorizontalAlignment('center');
+  sh.getRange('P2:S').setHorizontalAlignment('center');
+  sh.getRange('J2:J').setWrap(true);
+  sh.getRange('L2:L').setWrap(true);
+  sh.getRange('U2:U').setWrap(true);
+  sh.getRange('W2:W').setWrap(true);
+  sh.getRange('Z2:Z').setWrap(true);
+  sh.getRange('X2:X').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Pendente', 'Planejado', 'Em acompanhamento'], true).setAllowInvalid(false).build());
+  sh.setConditionalFormatRules([
+    regraTexto_(sh.getRange('B2:B'), ['Quente'], COR.vermelhoClaro, COR.vermelho),
+    regraTexto_(sh.getRange('B2:B'), ['Morna'], COR.amareloClaro, '#8A5A0B'),
+    regraTexto_(sh.getRange('B2:B'), ['Fria'], '#E3ECF5', '#2D5B8A'),
+    regraTexto_(sh.getRange('P2:S'), ['Sim'], COR.verdeClaro, COR.verde),
+    regraTexto_(sh.getRange('P2:S'), ['Meio período'], COR.amareloClaro, '#8A5A0B'),
+    regraTexto_(sh.getRange('X2:X'), ['Pendente'], COR.vermelhoClaro, COR.vermelho),
+    regraTexto_(sh.getRange('X2:X'), ['Planejado'], COR.amareloClaro, '#8A5A0B'),
+    regraTexto_(sh.getRange('X2:X'), ['Em acompanhamento'], COR.verdeClaro, COR.verde)
+  ]);
+  sh.getRange(1, 3).setNote('Score de 0 a 22. Quente ≥ 12, Morna 6 a 11, Fria < 6. Ordene por esta coluna (maior primeiro) para ver em quem focar.');
+  if (!sh.getFilter()) sh.getRange(1, 1, Math.max(sh.getMaxRows(), 2), n).createFilter();
 }
 
 function montarDepoimentos_(sh) {

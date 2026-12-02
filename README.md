@@ -12,12 +12,14 @@ Um único site na Vercel com:
 | ICV — Implementação Cultura de Vendas · Anual | Pilares 1 a 6 + Entrega Completa (igual ao Scale) | NPS 0-10 / CSAT 1-5 |
 | Traction | Etapa 1 · Pré-venda, Etapa 2 · Geração de Demanda, Etapa 3 · Venda | CSAT 1-5 |
 | Journey | Etapa 1 · Produção de Conteúdo, Etapa 2 · Pré-vendas, Etapa 3 · Vendas | CSAT 1-5 |
+| Fim de ano (todos os programas) | Planejamento de fim de ano em `/fim-de-ano` | Formulário, sem nota |
 
 ## Estrutura
 
 ```
 admin/            painel (index = escolha do produto, produto.html = lista de links)
 avaliacao.html    formulário do cliente (um só arquivo para todas as pesquisas)
+fim-de-ano.html   pesquisa de planejamento de fim de ano (assets/fim-de-ano.css/js)
 assets/
   pesquisas.js    ← lista de produtos e pesquisas, endpoint e token de cada produto
   brand.css       cores e fontes Sellfy (Bebas Neue, Inter, Shadows Into Light)
@@ -48,6 +50,7 @@ O backend é o `backend/Code.gs` (Google Apps Script), com um endpoint e um toke
 | **Painel** | CSAT %, média e NPS por produto e por pilar/etapa, com filtro de período. Atualiza sozinho. |
 | **Follow-up** | Toda nota baixa (CSAT 1-3 ou NPS 0-6) entra aqui como "Pendente". A operação preenche Status, Responsável e Observações. |
 | **Depoimentos** | Respostas com depoimento, da mais recente para a mais antiga. |
+| **Fim de Ano** | Uma linha por resposta da pesquisa de fim de ano, com Temperatura (Quente/Morna/Fria) e Score de 0 a 22. Ordene pelo Score para ver em quem focar. |
 | **Respostas** | Base bruta: uma linha por resposta. Não edite as colunas; marque testes com "Teste" na coluna Origem. |
 
 Nota baixa também dispara um e-mail para `ALERTA_EMAILS` (no topo do `Code.gs`).
